@@ -52,3 +52,11 @@ body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 5
 .hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;background:linear-gradient(180deg,rgba(5,14,7,.58) 0%,rgba(6,16,8,.75) 48%,rgba(8,19,11,.98) 100%),url("assets/screenshots-054/06-world-hud.webp") center 24%/cover no-repeat;opacity:.88}
 #snowfall{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none;opacity:.42}
 @media(prefers-reduced-motion:reduce){#snowfall{display:none}}
+
+
+/* Stronger readable forest colors and visible Minecraft pixel snowfall. */
+:root{--bg:#061009;--panel:#0d1c12;--line:#c9f0d01f;--text:#f1f7ed;--muted:#b0c3af;--green:#6ee681}
+.hero::before{background:linear-gradient(180deg,rgba(3,13,5,.78) 0%,rgba(4,15,6,.87) 44%,rgba(6,16,8,.99) 100%),linear-gradient(100deg,rgba(10,49,14,.44),rgba(7,33,12,.24)),url("assets/screenshots-054/06-world-hud.webp") center 24%/cover no-repeat;filter:saturate(.82);opacity:1}
+.hero-copy{color:#c0d1bc}
+.compat{color:#a4b99f}
+#snowfall{z-index:15;opacity:.58;mix-blend-mode:screen}
