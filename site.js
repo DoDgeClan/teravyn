@@ -1,6 +1,6 @@
 'use strict';
 const shots=[
- ['01-main-menu','Главное меню','menu'],['02-worlds','Одиночные миры','menu'],['03-settings','Настройки Minecraft','settings'],['04-themes','Выбор темы','settings'],['05-servers','Список серверов','menu'],['06-world-hud','HUD в игровом мире','game'],['07-effects','Визуальные эффекты','game'],['08-kill-effect','Эффекты убийства','game'],['09-hud','Настройка HUD','settings'],['10-style','Стиль Teravyn','settings'],['11-hud-chat-editor','Редактор HUD в чате','settings','screenshots-066']
+ ['01-main-menu','Главное меню','menu'],['02-worlds','Одиночные миры','menu'],['03-settings','Настройки Minecraft','settings'],['04-themes','Выбор темы','settings'],['05-servers','Список серверов','menu'],['06-world-hud','HUD в игровом мире','game'],['07-effects','Визуальные эффекты','game'],['08-kill-effect','Эффекты убийства','game'],['09-hud','Настройка HUD','settings'],['10-style','Стиль Teravyn','settings'],['11-hud-chat-editor','Редактор HUD в чате','settings','screenshots-066'],['12-rocket-trail','Следы Rocket Death','game','screenshots-067']
 ];
 const shotPath=i=>`assets/${shots[i][3]||'screenshots-054'}/${shots[i][0]}.webp`;
 const grid=document.querySelector('#galleryGrid'),viewer=document.querySelector('#viewer');let selectedShot=0,opener=null;

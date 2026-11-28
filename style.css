@@ -60,3 +60,6 @@ body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 5
 .hero-copy{color:#c0d1bc}
 .compat{color:#a4b99f}
 #snowfall{z-index:15;opacity:.58;mix-blend-mode:screen}
+
+/* Rocket Death field capture: warm embers over the forest green theme. */
+.flight-feature{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:0;margin-top:76px;border:1px solid #87c69b2c;border-radius:24px;background:linear-gradient(130deg,#15271b,#0d1b11);overflow:hidden;box-shadow:0 22px 85px #0005}.flight-picture{height:100%;min-height:360px;position:relative;overflow:hidden}.flight-picture img{height:100%;width:100%;object-fit:cover;object-position:center;filter:saturate(.92) contrast(1.08)}.flight-corner{position:absolute;bottom:20px;left:20px;background:#09200ed9;border:1px solid #a4e7ab55;border-radius:7px;padding:5px 10px;color:#e9f9e9;font-size:9px;letter-spacing:1px}.flight-copy{padding:48px}.flight-copy h2{margin:8px 0 18px}.flight-copy p{font-size:13px;color:#c1d0c0;line-height:1.85;max-width:370px}.flight-copy .button{margin-top:25px}@media(max-width:760px){.flight-feature{grid-template-columns:1fr;margin-top:52px}.flight-picture{min-height:0;aspect-ratio:16/9}.flight-copy{padding:28px}.flight-copy h2{font-size:32px}}
