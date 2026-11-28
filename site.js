@@ -48,3 +48,38 @@ document.querySelectorAll('[data-prison-video]').forEach(button=>button.addEvent
  document.querySelectorAll('[data-prison-video]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
  const video=document.querySelector('#prisonVideo');video.pause();video.src=button.dataset.prisonVideo==='zombie'?'assets/prison-realm-zombie.mp4':'assets/prison-realm-preview.mp4';video.load();
 }));
+
+
+// Soft pixel snow inspired by Minecraft's small square biome particles.
+const snowCanvas=document.querySelector('#snowfall');
+if(snowCanvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const snowContext=snowCanvas.getContext('2d');
+ if(snowContext){
+  let snowWidth=0,snowHeight=0,pixelRatio=1,lastSnowFrame=0,snowFrame=0,flakes=[];
+  const makeFlake=(randomY=true)=>({x:Math.random()*snowWidth,y:randomY?Math.random()*snowHeight:-8,size:1.4+Math.random()*2.4,speed:.42+Math.random()*.78,drift:.12+Math.random()*.38,phase:Math.random()*Math.PI*2,alpha:.38+Math.random()*.34});
+  const resizeSnow=()=>{
+   pixelRatio=Math.min(window.devicePixelRatio||1,1.5);snowWidth=window.innerWidth;snowHeight=window.innerHeight;
+   snowCanvas.width=Math.round(snowWidth*pixelRatio);snowCanvas.height=Math.round(snowHeight*pixelRatio);
+   snowCanvas.style.width=`${snowWidth}px`;snowCanvas.style.height=`${snowHeight}px`;
+   snowContext.setTransform(pixelRatio,0,0,pixelRatio,0,0);snowContext.imageSmoothingEnabled=false;
+   const count=Math.min(68,Math.max(26,Math.round(snowWidth/22)));flakes=Array.from({length:count},()=>makeFlake());
+  };
+  const drawSnow=now=>{
+   snowFrame=0;if(document.hidden)return;
+   const step=Math.min(2,(now-lastSnowFrame||16.67)/16.67);lastSnowFrame=now;snowContext.clearRect(0,0,snowWidth,snowHeight);
+   for(const flake of flakes){
+    flake.y+=flake.speed*step;flake.x+=Math.sin(now*.00042+flake.phase)*flake.drift*step+.035*step;
+    if(flake.y>snowHeight+8){Object.assign(flake,makeFlake(false));flake.y=-8-Math.random()*24}
+    if(flake.x>snowWidth+8)flake.x=-8;
+    const x=Math.round(flake.x),y=Math.round(flake.y),size=Math.max(1,Math.round(flake.size));
+    snowContext.fillStyle=`rgba(224,242,225,${flake.alpha})`;snowContext.fillRect(x,y,size,size);
+    if(flake.size>3.1){snowContext.fillRect(x+size,y,Math.max(1,Math.round(size*.45)),Math.max(1,Math.round(size*.45)));snowContext.fillRect(x-Math.max(1,Math.round(size*.45)),y+size,Math.max(1,Math.round(size*.45)),Math.max(1,Math.round(size*.45)))}
+   }
+   snowFrame=requestAnimationFrame(drawSnow);
+  };
+  const startSnow=()=>{if(!snowFrame&&!document.hidden)snowFrame=requestAnimationFrame(drawSnow)};
+  window.addEventListener('resize',resizeSnow,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(snowFrame)cancelAnimationFrame(snowFrame);snowFrame=0;lastSnowFrame=0}else startSnow()});
+  resizeSnow();startSnow();
+ }
+}
