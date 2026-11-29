@@ -1,18 +1,18 @@
 {
-  "version": "0.21.72-ui-test",
+  "version": "0.21.74-ui-test",
   "channel": "test",
   "minecraft": "1.21.4",
   "loader": "Fabric Loader 0.16.10",
   "dependency": "Fabric API 0.119.4+1.21.4",
   "parts": [
-    "downloads/teravyn-0.21.72-1.bin",
-    "downloads/teravyn-0.21.72-2.bin",
-    "downloads/teravyn-0.21.72-3.bin",
-    "downloads/teravyn-0.21.72-4.bin",
-    "downloads/teravyn-0.21.72-5.bin",
-    "downloads/teravyn-0.21.72-6.bin"
+    "downloads/teravyn-0.21.74-1.bin",
+    "downloads/teravyn-0.21.74-2.bin",
+    "downloads/teravyn-0.21.74-3.bin",
+    "downloads/teravyn-0.21.74-4.bin",
+    "downloads/teravyn-0.21.74-5.bin",
+    "downloads/teravyn-0.21.74-6.bin"
   ],
-  "filename": "teravyn-0.21.72-ui-test-mc1.21.4.jar",
-  "size": 45988987,
-  "sha256": "917a00d74aa1b8df1616eb63d97b273b24c64a09c258abecc26d082025cfcef6"
+  "filename": "teravyn-0.21.74-ui-test-mc1.21.4.jar",
+  "size": 45995098,
+  "sha256": "ce5118dceaa89dc2d84a28bb1b6df872069ed32309668fd0ef0e63b6ae757922"
 }
