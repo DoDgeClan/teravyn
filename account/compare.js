@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-compare]').forEach(el=>{const input=el.querySelector('input');const update=()=>el.style.setProperty('--split',input.value+'%');input.addEventListener('input',update);update()});
