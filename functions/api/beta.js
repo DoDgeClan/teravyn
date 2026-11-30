@@ -5,7 +5,7 @@ const codePattern = /^\d{8}$/;
 const devicePattern = /^[0-9a-f-]{36}$/;
 function page(message='', status=200) {
     return new Response(`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Teravyn Beta</title><style>:root{color-scheme:dark;font:16px system-ui;background:#0c1510;color:#e8fff2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#213e2b 0%,#0c1510 65%);min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:980px;margin:auto;padding:22px 20px;border-bottom:1px solid #315340}a{color:#9af3b7;text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:750;color:#eaffef}main{width:min(560px,calc(100% - 36px));margin:clamp(38px,9vh,94px) auto;padding:clamp(20px,5vw,38px);background:#17291f;border:1px solid #385a46;border-radius:24px;box-shadow:0 18px 64px #0005}h1{margin:10px 0;font-size:clamp(24px,5vw,34px);line-height:1.15}p{color:#bed5c7;line-height:1.55}small{color:#9af3b7;font-weight:700}label{display:block;font-weight:650}input,button{font:inherit;width:100%;padding:12px 14px;border-radius:10px;margin-top:8px}input{border:1px solid #4a725d;background:#0c1911;color:#fff}button{border:0;background:#a0efb8;color:#10251a;font-weight:750;cursor:pointer}button:hover{background:#c2f9d1}output{display:block;margin-top:6px;font:bold 27px ui-monospace,monospace;letter-spacing:.12em;color:#a0efb8}aside{padding:10px 14px;background:#223b2c;border-radius:10px}aside p{margin:0}footer{margin-top:20px}</style><header><a class="brand" href="/">◆ Teravyn Visuals</a><a href="/account/">Мой аккаунт</a></header><main><small>TERAVYN BETA</small><h1>Получить код активации</h1><p>Введи лицензионный ключ из письма Gumroad. После проверки покупки появится код для игры.</p>${message?`<aside>${message}</aside>`:''}<form method="post" action="/api/beta"><label for="license">Лицензионный ключ Gumroad</label><input id="license" name="license" maxlength="128" spellcheck="false" autocomplete="off" placeholder="Ключ из письма о покупке" required><button>Проверить покупку</button></form><footer><a href="${PRODUCT}">Купить бета-доступ на Gumroad ↗</a></footer></main></html>`,{
-        status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",'Referrer-Policy':'no-referrer'}
+        status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",'Referrer-Policy':'same-origin'}
     });
 }
 export function onRequestGet({env}){
@@ -41,7 +41,8 @@ async function issue(request,env,db){
     });
     if(response.status>=500)return page('<p>Gumroad временно недоступен.</p>',503);
     const {success,purchase}=await response.json();
-    if(!success||!purchase?.sale_id||purchase.refunded||purchase.disputed||purchase.chargebacked||purchase.test)
+    if(success&&purchase?.test)return page('<p>Это ключ тестовой покупки Gumroad. Он не выдаёт код для платной беты.</p>',403);
+    if(!success||!purchase?.sale_id||purchase.refunded||purchase.disputed||purchase.chargebacked)
         return page('<p>Действующая покупка беты не найдена.</p>',403);
     const sale=await digest(env.CODE_PEPPER+':beta-sale:'+purchase.sale_id);
     let row;
