@@ -76,7 +76,7 @@ async function issue(request,env,db){
     for(let i=0;i<8;i++){
         row=await db.prepare('SELECT code,device_hash,test_device_hash FROM beta_codes WHERE sale_hash=?').bind(sale).first();
         if(row)break;
-        const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%100000000).padStart(8,'0');
+        const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%99999999+1).padStart(8,'0');
         await db.prepare('INSERT OR IGNORE INTO beta_codes(sale_hash,code,test_device_hash) VALUES(?,?,?)').bind(sale,code,testDevice).run();
     }
     row??=await db.prepare('SELECT code,device_hash,test_device_hash FROM beta_codes WHERE sale_hash=?').bind(sale).first();
@@ -98,7 +98,7 @@ export async function onRequestPost({request,env}){
         if(body.action==='status'){
             return reply({active:Boolean(await db.prepare('SELECT 1 FROM beta_codes WHERE device_hash=?').bind(device).first())});
         }
-        if(body.action!=='activate'||!codePattern.test(body.code||''))return reply({error:'invalid'},400);
+        if(body.action!=='activate'||body.code==='00000000'||!codePattern.test(body.code||''))return reply({error:'invalid'},400);
         try{await rate(db,env,request,'beta-redeem',12,900);}catch{return reply({error:'rate_limit'},429);}
         const row=await db.prepare('UPDATE beta_codes SET device_hash=? WHERE code=? AND (device_hash IS NULL OR device_hash=?) AND (test_device_hash IS NULL OR test_device_hash=?) RETURNING code')
             .bind(device,body.code,device,device).first();
