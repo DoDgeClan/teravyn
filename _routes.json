@@ -5,7 +5,8 @@
     "/api/market/*",
     "/api/account/*",
     "/api/community/*",
-    "/api/assistant"
+    "/api/assistant",
+    "/api/beta"
   ],
   "exclude": []
 }
