@@ -1,4 +1,5 @@
-import {accountDb,reply,now} from '../../../lib/account.js';
-const currencies={KZ:'KZT',RU:'RUB',BY:'BYN',UA:'UAH',UZ:'UZS',KG:'KGS',GB:'GBP',CA:'CAD',TR:'TRY',US:'USD',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',PL:'PLN',AU:'AUD'};
-export async function onRequestGet({env,request}){const country=request.cf?.country||'XX',override=new URL(request.url).searchParams.get('currency'),allowed=new Set([...Object.values(currencies),'USD']),currency=allowed.has(override)?override:currencies[country]||'USD';let data=null;try{const db=await accountDb(env),cached=await db.prepare('SELECT json,expires_at FROM app_cache WHERE cache_key=?').bind('fx-usd').first();if(cached&&cached.expires_at>now())data=JSON.parse(cached.json);else{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:AbortSignal.timeout(6000)});if(r.ok){const raw=await r.json();if(raw.result==='success'&&raw.rates?.KZT>0){data=raw;await db.prepare('INSERT INTO app_cache(cache_key,json,expires_at) VALUES(?,?,?) ON CONFLICT(cache_key) DO UPDATE SET json=excluded.json,expires_at=excluded.expires_at').bind('fx-usd',JSON.stringify(raw),now()+3600).run();}}if(!data&&cached&&now()-JSON.parse(cached.json).time_last_update_unix<172800)data=JSON.parse(cached.json);}}catch{}
- const rate=data?.rates?.[currency];return reply({country,currency,beta:{usdCents:100,local:rate?Math.round(rate*100)/100:null},rateUpdatedAt:data?.time_last_update_unix||null,betaCheckoutUrl:'https://standoffplay.gumroad.com/l/lrfaq',betaPaymentsEnabled:true,walletTopupsEnabled:false});}
+import {reply} from '../../../lib/market.js';
+
+export async function onRequestGet(){
+  return reply({available:false,message:'Платные услуги отключены. Teravyn Visuals доступен бесплатно.'},410);
+}
