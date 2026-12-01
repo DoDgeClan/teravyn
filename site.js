@@ -46,6 +46,9 @@ fetch('downloads/releases.json').then(r => r.ok ? r.json() : null).then(releases
   if (!releases) return;
   for (const release of releases.versions || []) {
     const label = document.querySelector(`[data-file="${release.minecraft}"]`);
-    if (label) label.textContent = `JAR · ${Math.ceil(release.size / 1024 / 1024)} МБ · бесплатно`;
+    const size = release.size < 1000000
+      ? `${Math.ceil(release.size / 1000)} КБ`
+      : `${Math.ceil(release.size / 1000000)} МБ`;
+    if (label) label.textContent = `JAR · ${size} · бесплатно`;
   }
 }).catch(() => {});
