@@ -5,7 +5,7 @@
   "url": "downloads/teravyn-visuals-1.21.4.jar",
   "loader": "Fabric Loader 0.16.10+",
   "dependency": "Fabric API 0.119.4+1.21.4",
-  "size": 62745,
-  "sha256": "4cc5a016a598b2264563abe198eab27e43408f30f608ea4f9bf888f629402683",
+  "size": 63716,
+  "sha256": "59bd5a1a27d40e65a4b2c2dcfd0080ac9676df4654e73333c8ff7d317e61b155",
   "channel": "stable"
 }

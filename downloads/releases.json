@@ -7,8 +7,8 @@
       "url": "downloads/teravyn-visuals-1.21.4.jar",
       "loader": "Fabric Loader 0.16.10+",
       "dependency": "Fabric API 0.119.4+1.21.4",
-      "size": 62745,
-      "sha256": "4cc5a016a598b2264563abe198eab27e43408f30f608ea4f9bf888f629402683"
+      "size": 63716,
+      "sha256": "59bd5a1a27d40e65a4b2c2dcfd0080ac9676df4654e73333c8ff7d317e61b155"
     },
     {
       "minecraft": "26.3",
@@ -17,8 +17,8 @@
       "url": "downloads/teravyn-visuals-26.3.jar",
       "loader": "Fabric Loader 0.20.1+",
       "dependency": "Fabric API 0.167.0+26.3",
-      "size": 63913,
-      "sha256": "ddb18dacd15358cdefadaa51dbd9352ee479af7d280cf737da66fd29c5727162"
+      "size": 64893,
+      "sha256": "ef127a57c00e1cb155ab6d9949d80de3d0d882e0887e20863c0d34eb03bb6153"
     }
   ]
 }
