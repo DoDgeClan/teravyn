@@ -1,0 +1,2 @@
+import {accountDb,reply} from '../../lib/account.js';
+export async function onRequestGet({env}){try{if(!env.CONFIGS||!env.CODE_PEPPER)return reply({ok:false,stage:'binding',database:!!env.CONFIGS,configured:!!env.CODE_PEPPER},503);await env.CONFIGS.prepare('SELECT 1 AS ok').first();try{await accountDb(env)}catch(e){const message=String(e.message||e).slice(0,600);return reply({ok:false,stage:'schema',diagnostic:message},503)}return reply({ok:true,stage:'ready'})}catch{return reply({ok:false,stage:'storage'},503)}}
