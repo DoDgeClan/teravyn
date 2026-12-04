@@ -11,3 +11,6 @@
 .ac-creator-check svg { width: 100%; height: 100%; }
 
 .ac-product-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:62px;height:62px;border-radius:18px;border:1px solid #c7ffe85c;object-fit:cover;background:#0e271dbb;box-shadow:0 12px 38px #0007}.ac-product-icon.fallback{display:grid;place-items:center;color:#eafff0;font-size:28px;font-weight:800}.ac-product-cover{position:relative;display:grid;place-items:center;min-height:130px;background-size:cover;background-position:center;border-radius:15px;margin-bottom:14px;overflow:hidden}.ac-profile-actions .btn{min-height:40px}
+
+
+.ac-avatar-small{overflow:hidden;flex-shrink:0}.ac-avatar-small img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
