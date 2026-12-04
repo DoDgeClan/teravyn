@@ -1,5 +1,6 @@
 import sqlite3,json,sys
 q=json.load(sys.stdin);c=sqlite3.connect(q['file']);c.row_factory=sqlite3.Row
+if hasattr(c,"setlimit"):c.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT,5)
 try:
  out=[]
  for x in q['queries']:

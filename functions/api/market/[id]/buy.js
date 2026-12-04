@@ -1,3 +1,4 @@
+import {balanceSql} from '../../../../lib/tc.js';
 import {accountDb,sessionUser,sameOrigin,tcBalance,reply,rate,now} from '../../../../lib/account.js';
 
 export async function onRequestPost({env,request,params}){
@@ -7,12 +8,12 @@ export async function onRequestPost({env,request,params}){
   if(!user)return reply({error:'Войди в аккаунт, чтобы купить конфиг.'},401);
   await rate(db,env,request,'buy-config',12,3600);
   const inserted=await db.prepare(`INSERT OR IGNORE INTO market_sales(buyer_id,seller_id,config_id,price,created_at)
-   SELECT ?,c.seller_id,c.id,c.price,? FROM market_configs c
+   SELECT who.user_id,c.seller_id,c.id,c.price,? FROM market_configs c CROSS JOIN (SELECT ? AS user_id) who
    WHERE c.id=? AND c.deleted_at IS NULL AND c.price BETWEEN 1 AND 1500
-   AND c.seller_id IS NOT NULL AND c.seller_id<>?
-   AND NOT EXISTS(SELECT 1 FROM market_sales s WHERE s.buyer_id=? AND s.config_id=c.id)
-   AND (SELECT COALESCE(SUM(delta),0) FROM tc_ledger WHERE user_id=?)>=c.price
-   RETURNING price`).bind(user.id,now(),params.id,user.id,user.id,user.id).first();
+   AND c.seller_id IS NOT NULL AND c.seller_id<>who.user_id
+   AND NOT EXISTS(SELECT 1 FROM market_sales s WHERE s.buyer_id=who.user_id AND s.config_id=c.id)
+   AND ${balanceSql('who.user_id')}>=c.price
+   RETURNING price`).bind(now(),user.id,params.id).first();
   if(inserted)return reply({purchased:true,price:inserted.price,tcBalance:await tcBalance(db,user.id)});
   const existing=await db.prepare('SELECT price FROM market_sales WHERE buyer_id=? AND config_id=?').bind(user.id,params.id).first();
   if(existing)return reply({purchased:true,alreadyOwned:true,price:existing.price,tcBalance:await tcBalance(db,user.id)});
