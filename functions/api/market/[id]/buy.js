@@ -11,11 +11,8 @@ export async function onRequestPost({env,request,params}){
    WHERE c.id=? AND c.deleted_at IS NULL AND c.price BETWEEN 1 AND 1500
    AND c.seller_id IS NOT NULL AND c.seller_id<>?
    AND NOT EXISTS(SELECT 1 FROM market_sales s WHERE s.buyer_id=? AND s.config_id=c.id)
-   AND COALESCE((SELECT SUM(points) FROM bonus_claims b WHERE b.user_id=?),0)
-    +COALESCE((SELECT SUM(price) FROM market_sales s WHERE s.seller_id=?),0)
-    -COALESCE((SELECT SUM(price) FROM market_sales s WHERE s.buyer_id=?),0)
-    +COALESCE((SELECT SUM(tc) FROM pass_rewards r WHERE r.user_id=?),0)>=c.price
-   RETURNING price`).bind(user.id,now(),params.id,user.id,user.id,user.id,user.id,user.id,user.id).first();
+   AND (SELECT COALESCE(SUM(delta),0) FROM tc_ledger WHERE user_id=?)>=c.price
+   RETURNING price`).bind(user.id,now(),params.id,user.id,user.id,user.id).first();
   if(inserted)return reply({purchased:true,price:inserted.price,tcBalance:await tcBalance(db,user.id)});
   const existing=await db.prepare('SELECT price FROM market_sales WHERE buyer_id=? AND config_id=?').bind(user.id,params.id).first();
   if(existing)return reply({purchased:true,alreadyOwned:true,price:existing.price,tcBalance:await tcBalance(db,user.id)});
