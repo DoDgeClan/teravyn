@@ -1,12 +1,5 @@
 {
   "version": 1,
-  "include": [
-    "/api/configs/*",
-    "/api/market/*",
-    "/api/account/*",
-    "/api/community/*",
-    "/api/assistant",
-    "/api/beta"
-  ],
+  "include": ["/api/*"],
   "exclude": []
 }
