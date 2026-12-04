@@ -10,7 +10,7 @@ async function mount(root){stop();const gen=generation,t=T(),I=t.icon;root.inner
  function updateClock(){if(!active()||!state)return;const now=(Date.now()+offset)/1000;root.querySelectorAll('[data-pass-until]').forEach(el=>el.textContent=duration(Number(el.dataset.passUntil)-now));if((now>=state.dayEnd||now>=state.seasonEnd)&&!refreshing){refreshing=true;request().catch(()=>{}).finally(()=>refreshing=false);}}
  function paint(){if(!active())return;const s=state,esc=t.esc;
  const trackPosition=root.querySelector('.bp-track')?.scrollLeft||0;
- root.innerHTML=`<div class="bp-header"><div><span class="eyebrow">TERAVYN · БЕСПЛАТНЫЙ СЕЗОН ${esc(s.season)}</span><h1>${I('star')} Изумрудный путь</h1><p>Задания, новые уровни и TC для твоих конфигов.</p></div><div class="bp-season">${I('clock')} До конца сезона <b data-pass-until="${s.seasonEnd}"></b></div></div>
+ root.innerHTML=`<div class="bp-header"><div><span class="eyebrow">TERAVYN · БЕСПЛАТНЫЙ СЕЗОН ${esc(s.season)}</span><h1>${I('star')} Изумрудный путь</h1><p>До 400 XP за ежедневные задания — 4 уровня в день.</p></div><div class="bp-season">${I('clock')} До конца сезона <b data-pass-until="${s.seasonEnd}"></b></div></div>
  <div class="ac-panel bp-progress"><div class="bp-emblem">${I('cube')}</div><div><span>Уровень <b>${s.level}</b> / 20</span><progress value="${Math.min(2000,s.xp)}" max="2000"></progress><small>${s.xp} XP · 100 XP на уровень</small></div><strong>${t.user?.tcBalance??0} TC</strong></div>
  <section class="bp-track-section"><div class="ac-section-heading"><span>${I('gift')} Путь наград</span><small>Все награды бесплатные</small></div><div class="bp-track" tabindex="0" aria-label="Горизонтальная лента наград">${s.rewards.map(r=>`<article class="bp-reward ${r.claimed?'claimed':s.level>=r.level?'unlocked':''}"><span class="bp-level">Ур. ${r.level}</span><div class="bp-coin">${I(r.level%5===0?'cube':'star')}</div><strong>${r.tc} TC</strong><small>${r.level*100} XP</small><button class="btn ${!r.claimed&&s.level>=r.level?'primary':''}" data-pass-reward="${r.level}" ${r.claimed||s.level<r.level?'disabled':''}>${r.claimed?'Получено':s.level>=r.level?'Забрать':'Закрыто'}</button></article>`).join('')}</div></section>
  <div class="bp-task-heading"><div class="bp-tabs" role="tablist"><button role="tab" aria-selected="${scope==='daily'}" data-pass-scope="daily">${I('clock')} Ежедневные</button><button role="tab" aria-selected="${scope==='weekly'}" data-pass-scope="weekly">${I('star')} Еженедельные</button></div><span>Обновление через <b data-pass-until="${scope==='daily'?s.dayEnd:s.weekEnd}"></b></span></div>
@@ -25,3 +25,4 @@ async function mount(root){stop();const gen=generation,t=T(),I=t.icon;root.inner
 }
 window.TeravynPass={mount};
 })();
+

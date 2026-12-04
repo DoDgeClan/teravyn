@@ -4,7 +4,7 @@ import {reply,readBody,cleanConfig,cleanWebpData,rate,digest} from '../../../lib
 export async function onRequestGet({env}){
  try{
   const db=await accountDb(env);
-  const {results}=await db.prepare(`SELECT c.id,c.name,c.description,c.color,c.price,c.created_at,
+  const {results}=await db.prepare(`SELECT c.id,c.name,c.description,c.color,c.price,c.created_at,c.revision,c.updated_at,
    CASE WHEN c.artwork_data IS NULL THEN 0 ELSE 1 END AS has_artwork,
    CASE WHEN c.icon_data IS NULL THEN 0 ELSE 1 END AS has_icon,
    a.username AS seller,(SELECT COUNT(*) FROM market_reviews r WHERE r.config_id=c.id) AS review_count,
@@ -36,3 +36,4 @@ export async function onRequestPost({env,request}){
   return reply({id,name:name.trim(),price,created_at:created},201);
  }catch(e){return reply({error:e.message?.startsWith('Лимит')?e.message:'Не удалось опубликовать конфиг.'},e.message?.startsWith('Лимит')?429:503)}
 }
+

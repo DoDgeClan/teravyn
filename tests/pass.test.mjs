@@ -25,9 +25,9 @@ for(let i=0;i<6;i++){time+=20;await call({action:'heartbeat'});await call({actio
 s=await passState(db,'alice');assert.equal(s.tasks.find(t=>t.id==='active').progress,120);
 assert.equal((await call({action:'reward',level:1})).status,409);
 await call({action:'task',task:'visit'});await call({action:'task',task:'visit'});await call({action:'task',task:'active'});
-assert.equal((await passState(db,'alice')).xp,60);
+assert.equal((await passState(db,'alice')).xp,250);
 await db.prepare('INSERT INTO bonus_claims VALUES(?,?,?,?)').bind('alice',periods().day,50,time).run();await call({action:'task',task:'bonus'});
-time+=86400;await call({action:'heartbeat'});await call({action:'task',task:'visit'});assert.equal((await passState(db,'alice')).xp,110);
+time+=86400;await call({action:'heartbeat'});await call({action:'task',task:'visit'});assert.equal((await passState(db,'alice')).xp,500);
 assert.equal((await call({action:'reward',level:1})).status,200);assert.equal((await call({action:'reward',level:1})).status,409);assert.equal(await tcBalance(db,'alice'),80);
 for(let i=0;i<2;i++)assert.equal((await follows.onRequestPost({env,request:req({userId:'bob',follow:true})})).status,200);
 assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM account_follows').first()).n,1);
