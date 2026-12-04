@@ -13,8 +13,9 @@ export async function onRequestPost({env,request,params}){
    AND NOT EXISTS(SELECT 1 FROM market_sales s WHERE s.buyer_id=? AND s.config_id=c.id)
    AND COALESCE((SELECT SUM(points) FROM bonus_claims b WHERE b.user_id=?),0)
     +COALESCE((SELECT SUM(price) FROM market_sales s WHERE s.seller_id=?),0)
-    -COALESCE((SELECT SUM(price) FROM market_sales s WHERE s.buyer_id=?),0)>=c.price
-   RETURNING price`).bind(user.id,now(),params.id,user.id,user.id,user.id,user.id,user.id).first();
+    -COALESCE((SELECT SUM(price) FROM market_sales s WHERE s.buyer_id=?),0)
+    +COALESCE((SELECT SUM(tc) FROM pass_rewards r WHERE r.user_id=?),0)>=c.price
+   RETURNING price`).bind(user.id,now(),params.id,user.id,user.id,user.id,user.id,user.id,user.id).first();
   if(inserted)return reply({purchased:true,price:inserted.price,tcBalance:await tcBalance(db,user.id)});
   const existing=await db.prepare('SELECT price FROM market_sales WHERE buyer_id=? AND config_id=?').bind(user.id,params.id).first();
   if(existing)return reply({purchased:true,alreadyOwned:true,price:existing.price,tcBalance:await tcBalance(db,user.id)});
@@ -25,3 +26,4 @@ export async function onRequestPost({env,request,params}){
   return reply({error:`Недостаточно TC. На аккаунте ${await tcBalance(db,user.id)} TC.`},409);
  }catch(e){return reply({error:e.message?.startsWith('Лимит')?e.message:'Не удалось купить конфиг.'},e.message?.startsWith('Лимит')?429:503)}
 }
+
